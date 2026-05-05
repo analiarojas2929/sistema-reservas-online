@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍊 Sistema de Reservas Online
 
-## Getting Started
+Sistema moderno de reservas en línea desarrollado con **Next.js 16**, **React 19** y **TypeScript**, con una interfaz de usuario elegante y optimizada.
 
-First, run the development server:
+## ✨ Características
+
+- 📅 **Calendario interactivo** - Selector de fechas intuitivo con navegación mensual
+- 📝 **Formulario de reserva** - Validación completa de datos del cliente
+- ✅ **Confirmación instantánea** - Modal de confirmación con resumen de reserva
+- 🎨 **Diseño moderno** - Interfaz con paleta naranja y animaciones suaves
+- 📱 **Responsive** - Totalmente adaptable a dispositivos móviles y desktop
+- ♿ **Accesible** - Cumple con estándares de accesibilidad web
+
+## 🚀 Inicio Rápido
+
+### Prerrequisitos
+
+- Node.js 18.0 o superior
+- npm, yarn, pnpm, o bun
+
+### Instalación
+
+Las dependencias ya están instaladas. Si necesitas reinstalarlas:
+
+```bash
+npm install
+```
+
+### Ejecutar en modo desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver la aplicación.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Compilar para producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 📁 Estructura del Proyecto
 
-To learn more about Next.js, take a look at the following resources:
+```
+sistema-reservas-online/
+├── app/
+│   ├── layout.tsx          # Layout principal de la aplicación
+│   ├── page.tsx            # Página principal del sistema de reservas
+│   └── globals.css         # Estilos globales con paleta naranja
+├── components/
+│   ├── DateSelector.tsx         # Componente de calendario
+│   ├── ReservationForm.tsx      # Formulario de reserva
+│   └── ConfirmationModal.tsx    # Modal de confirmación
+├── public/                 # Archivos estáticos
+└── README.md              # Este archivo
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Componentes Principales
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### DateSelector
+Calendario interactivo que permite:
+- Navegación entre meses
+- Selección de fechas futuras
+- Indicador visual de fecha actual
+- Resaltado de fecha seleccionada
 
-## Deploy on Vercel
+### ReservationForm
+Formulario completo con:
+- Validación de campos en tiempo real
+- Campo de nombre, email y teléfono
+- Selector de número de personas
+- Selector de hora disponible
+- Campo opcional de comentarios
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### ConfirmationModal
+Modal de confirmación que muestra:
+- Resumen completo de la reserva
+- Todos los datos ingresados
+- Animación de entrada suave
+- Diseño elegante y profesional
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Tecnologías Utilizadas
+
+- **Next.js 16.2.4** - Framework de React para producción
+- **React 19** - Biblioteca de interfaz de usuario
+- **TypeScript** - Tipado estático
+- **Tailwind CSS** - Framework de utilidades CSS
+- **PostCSS** - Procesador de CSS
+
+## 📋 Funcionalidades del Sistema
+
+1. **Selección de Fecha**: Los usuarios pueden navegar por el calendario y seleccionar una fecha futura
+2. **Ingreso de Datos**: Formulario completo con validación para capturar información del cliente
+3. **Confirmación**: Modal visual que muestra todos los detalles de la reserva
+4. **UX Mejorada**: Indicadores de progreso, animaciones suaves y feedback visual
+
+## 🎯 Próximas Mejoras
+
+- Integración con backend para persistencia de datos
+- Sistema de notificaciones por email
+- Panel de administración para gestionar reservas
+- Integración con calendarios (Google Calendar, Outlook)
+- Sistema de cancelación de reservas
+- Multi-idioma
+
+## 📄 Licencia
+
+Este proyecto fue creado con fines demostrativos.
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor, abre un issue primero para discutir los cambios que te gustaría realizar.
+
+---
+
+Desarrollado con ❤️ y ☕
