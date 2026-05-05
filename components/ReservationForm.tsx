@@ -16,6 +16,10 @@ export interface ReservationData {
   comentarios: string;
 }
 
+type ReservationErrors = {
+  [K in keyof ReservationData]?: string;
+};
+
 export default function ReservationForm({ selectedDate, onSubmit }: ReservationFormProps) {
   const [formData, setFormData] = useState<ReservationData>({
     nombre: '',
@@ -26,11 +30,13 @@ export default function ReservationForm({ selectedDate, onSubmit }: ReservationF
     comentarios: ''
   });
 
-  const [errors, setErrors] = useState<Partial<ReservationData>>({});
+  const [errors, setErrors] = useState<ReservationErrors>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    // Convertir a número si es el campo "personas"
+    const finalValue = name === 'personas' ? parseInt(value) || 1 : value;
+    setFormData(prev => ({ ...prev, [name]: finalValue }));
     // Limpiar error cuando el usuario empieza a escribir
     if (errors[name as keyof ReservationData]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
@@ -38,7 +44,7 @@ export default function ReservationForm({ selectedDate, onSubmit }: ReservationF
   };
 
   const validate = () => {
-    const newErrors: Partial<ReservationData> = {};
+    const newErrors: ReservationErrors = {};
     
     if (!formData.nombre.trim()) newErrors.nombre = 'El nombre es requerido';
     if (!formData.email.trim()) {
